@@ -1,56 +1,43 @@
-print("(a) Stack using Two Queues:")
+#include <iostream>
+#include <queue>
+using namespace std;
 
-class StackTwoQueues:
-    def __init__(self):
-        self.q1 = []
-        self.q2 = []
+queue<int> q1, q2;
 
-    def push(self, x):
-        self.q2.append(x)
-        while self.q1:
-            self.q2.append(self.q1.pop(0))
-        self.q1, self.q2 = self.q2, self.q1
+void push(int x) {
+    q1.push(x);
+}
 
-    def pop(self):
-        if not self.q1:
-            return None
-        return self.q1.pop(0)
+int pop() {
+    if (q1.empty()) return -1;
+    
+    while (q1.size() > 1) {
+        q2.push(q1.front());
+        q1.pop();
+    }
+    
+    int result = q1.front();
+    q1.pop();
+    swap(q1, q2);
+    return result;
+}
 
-    def display(self):
-        print("Stack:", self.q1)
-
-stack1 = StackTwoQueues()
-stack1.push(1)
-stack1.push(2)
-stack1.push(3)
-stack1.display()
-print("Popped:", stack1.pop())
-stack1.display()
-
-print("\n(b) Stack using One Queue:")
-
-class StackOneQueue:
-    def __init__(self):
-        self.q = []
-
-    def push(self, x):
-        size = len(self.q)
-        self.q.append(x)
-        for i in range(size):
-            self.q.append(self.q.pop(0))
-
-    def pop(self):
-        if not self.q:
-            return None
-        return self.q.pop(0)
-
-    def display(self):
-        print("Stack:", self.q)
-
-stack2 = StackOneQueue()
-stack2.push(1)
-stack2.push(2)
-stack2.push(3)
-stack2.display()
-print("Popped:", stack2.pop())
-stack2.display()
+int main() {
+    int choice, x;
+    
+    while (true) {
+        cout << "1. Push 2. Pop 3. Exit: ";
+        cin >> choice;
+        
+        if (choice == 1) {
+            cout << "Enter: ";
+            cin >> x;
+            push(x);
+        } else if (choice == 2) {
+            x = pop();
+            if (x != -1) cout << x << endl;
+        } else break;
+    }
+    
+    return 0;
+}
