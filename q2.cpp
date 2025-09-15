@@ -1,82 +1,79 @@
-class CircularQueue:
-    def __init__(self, size):
-        self.size = size
-        self.queue = [0] * size
-        self.front = -1
-        self.rear = -1
-        self.count = 0
+#include <iostream>
+using namespace std;
 
-    def enqueue(self, item):
-        if self.count == self.size:
-            print("Queue is full")
-            return
-        if self.front == -1:
-            self.front = 0
-        self.rear = (self.rear + 1) % self.size
-        self.queue[self.rear] = item
-        self.count += 1
+int q[100];
+int front = -1, rear = -1;
 
-    def dequeue(self):
-        if self.count == 0:
-            print("Queue is empty")
-            return None
-        item = self.queue[self.front]
-        self.front = (self.front + 1) % self.size
-        self.count -= 1
-        return item
+void enqueue(int x) {
+    if ((rear + 1) % 100 == front) {
+        cout << "Full" << endl;
+        return;
+    }
+    if (front == -1) {
+        front = 0;
+        rear = 0;
+    } else {
+        rear = (rear + 1) % 100;
+    }
+    q[rear] = x;
+}
 
-    def isEmpty(self):
-        return self.count == 0
+int dequeue() {
+    if (front == -1) {
+        cout << "Empty" << endl;
+        return -1;
+    }
+    int x = q[front];
+    if (front == rear) {
+        front = rear = -1;
+    } else {
+        front = (front + 1) % 100;
+    }
+    return x;
+}
 
-    def isFull(self):
-        return self.count == self.size
+void display() {
+    if (front == -1) {
+        cout << "Empty" << endl;
+        return;
+    }
+    int i = front;
+    while (true) {
+        cout << q[i] << " ";
+        if (i == rear) break;
+        i = (i + 1) % 100;
+    }
+    cout << endl;
+}
 
-    def display(self):
-        if self.count == 0:
-            print("Queue is empty")
-        else:
-            print("Queue:", end=" ")
-            for i in range(self.count):
-                index = (self.front + i) % self.size
-                print(self.queue[index], end=" ")
-            print()
+int peek() {
+    if (front == -1) return -1;
+    return q[front];
+}
 
-    def peek(self):
-        if self.count == 0:
-            print("Queue is empty")
-            return None
-        return self.queue[self.front]
+bool isEmpty() {
+    return front == -1;
+}
 
-size = int(input("Enter size of queue: "))
-q = CircularQueue(size)
+bool isFull() {
+    return (rear + 1) % 100 == front;
+}
 
-while True:
-    print("\n1. Enqueue")
-    print("2. Dequeue")
-    print("3. isEmpty")
-    print("4. isFull")
-    print("5. Display")
-    print("6. Peek")
-    print("7. Exit")
-
-    ch = int(input("Enter choice: "))
-
-    if ch == 1:
-        x = input("Enter element: ")
-        q.enqueue(x)
-    elif ch == 2:
-        x = q.dequeue()
-        if x:
-            print("Removed:", x)
-    elif ch == 3:
-        print(q.isEmpty())
-    elif ch == 4:
-        print(q.isFull())
-    elif ch == 5:
-        q.display()
-    elif ch == 6:
-        x = q.peek()
-        if x:
-            print("Front:", x)
-    elif ch == 7:
-        break
+int main() {
+    int choice, x;
+    while (true) {
+        cout << "1. Enqueue 2. Dequeue 3. Display 4. Exit: ";
+        cin >> choice;
+        if (choice == 1) {
+            cout << "Enter: ";
+            cin >> x;
+            enqueue(x);
+        } else if (choice == 2) {
+            x = dequeue();
+            if (x != -1) cout << x << endl;
+        } else if (choice == 3) {
+            display();
+        } else break;
+    }
+    return 0;
+}
