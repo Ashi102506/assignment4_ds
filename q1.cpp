@@ -1,66 +1,69 @@
-class SimpleQueue:
-    def __init__(self):
-        self.queue = []
+#include <iostream>
+using namespace std;
 
-    def enqueue(self, item):
-        self.queue.append(item)
+int q[100];
+int front = -1, rear = -1;
 
-    def dequeue(self):
-        if self.isEmpty():
-            return None
-        return self.queue.pop(0)
+void enqueue(int x) {
+    if (rear == 99) {
+        cout << "Full" << endl;
+        return;
+    }
+    if (front == -1) front = 0;
+    rear++;
+    q[rear] = x;
+}
 
-    def isEmpty(self):
-        return len(self.queue) == 0
+int dequeue() {
+    if (front == -1) {
+        cout << "Empty" << endl;
+        return -1;
+    }
+    int x = q[front];
+    if (front == rear) front = rear = -1;
+    else front++;
+    return x;
+}
 
-    def isFull(self):
-        return False
+void display() {
+    if (front == -1) {
+        cout << "Empty" << endl;
+        return;
+    }
+    for (int i = front; i <= rear; i++) {
+        cout << q[i] << " ";
+    }
+    cout << endl;
+}
 
-    def display(self):
-        print("Queue:", self.queue)
+int peek() {
+    if (front == -1) return -1;
+    return q[front];
+}
 
-    def peek(self):
-        if self.isEmpty():
-            return None
-        return self.queue[0]
+bool isEmpty() {
+    return front == -1;
+}
 
-q = SimpleQueue()
+bool isFull() {
+    return rear == 99;
+}
 
-while True:
-    print("\nSimple Queue Operations:")
-    print("1. Enqueue")
-    print("2. Dequeue")
-    print("3. Check if Empty")
-    print("4. Check if Full")
-    print("5. Display")
-    print("6. Peek")
-    print("7. Exit")
-
-    choice = int(input("Enter choice: "))
-
-    if choice == 1:
-        item = input("Enter item to enqueue: ")
-        q.enqueue(item)
-        print("Item enqueued successfully")
-    elif choice == 2:
-        item = q.dequeue()
-        if item:
-            print("Dequeued:", item)
-        else:
-            print("Queue is empty")
-    elif choice == 3:
-        print("Empty:", q.isEmpty())
-    elif choice == 4:
-        print("Full:", q.isFull())
-    elif choice == 5:
-        q.display()
-    elif choice == 6:
-        item = q.peek()
-        if item:
-            print("Front item:", item)
-        else:
-            print("Queue is empty")
-    elif choice == 7:
-        break
-    else:
-        print("Invalid choice")
+int main() {
+    int choice, x;
+    while (true) {
+        cout << "1. Enqueue 2. Dequeue 3. Display 4. Exit: ";
+        cin >> choice;
+        if (choice == 1) {
+            cout << "Enter: ";
+            cin >> x;
+            enqueue(x);
+        } else if (choice == 2) {
+            x = dequeue();
+            if (x != -1) cout << x << endl;
+        } else if (choice == 3) {
+            display();
+        } else break;
+    }
+    return 0;
+}
